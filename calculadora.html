@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login do Sistema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #area-login {
+            display: none;
+        }
+        #calculadora {
+            display: none;
+            margin-top: 20px;
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        #display {
+            width: 200px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .botao calc {
+            width: 50px;
+            height: 50px;
+            font-size: 18px;
+            margin: 2px;
+        }
+        .linha {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="mensagem">Ola!</h1>
+    
+    <div id="parte-nome">
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <br>
+        <button onclick="continuarNome()">Continuar</button>
+    </div>
+    
+    <div id="parte-idade" style="display: none;">
+        <input type="number" id="idade" placeholder="Digite sua idade">
+        <br>
+        <button onclick="verificarIdade()">Continuar</button>
+    </div>
+    
+    <div id="area-login" style="display: none;">
+        <input type="text" id="email" placeholder="Digite seu email">
+        <br>
+        <input type="password" id="senha" placeholder="Digite sua senha">
+        <br>
+        <button onclick="fazerLogin()">Entrar</button>
+        <p id="resultado"></p>
+    </div>
+
+    <div id="calculadora" style="display: none;">
+        <h2>Calculadora</h2>
+        <input type="text" id="display" readonly>
+        <br>
+        <div class="linha">
+            <button class="botao calc" onclick="adicionar('7')">7</button>
+            <button class="botao calc" onclick="adicionar('8')">8</button>
+            <button class="botao calc" onclick="adicionar('9')">9</button>
+            <button class="botao calc" onclick="adicionar('/')">/</button>
+        </div>
+        <div class="linha">
+            <button class="botao calc" onclick="adicionar('4')">4</button>
+            <button class="botao calc" onclick="adicionar('5')">5</button>
+            <button class="botao calc" onclick="adicionar('6')">6</button>
+            <button class="botao calc" onclick="adicionar('*')">×</button>
+        </div>
+        <div class="linha">
+            <button class="botao calc" onclick="adicionar('1')">1</button>
+            <button class="botao calc" onclick="adicionar('2')">2</button>
+            <button class="botao calc" onclick="adicionar('3')">3</button>
+            <button class="botao calc" onclick="adicionar('-')">-</button>
+        </div>
+        <div class="linha">
+            <button class="botao calc" onclick="adicionar('0')">0</button>
+            <button class="botao calc" onclick="adicionar('.')">.</button>
+            <button class="botao calc" onclick="calcular()">=</button>
+            <button class="botao calc" onclick="adicionar('+')">+</button>
+        </div>
+        <div class="linha">
+            <button class="botao calc" onclick="limpar()" style="background-color: #f44336;">C</button>
+            <button class="botao calc" onclick="apagar()" style="background-color: #ff9800;">←</button>
+        </div>
+    </div>
+
+    <script>
+        let nome = "";
+
+        function continuarNome() {
+            nome = document.getElementById("nome").value;
+            if (nome === "") {
+                alert("Digite seu nome!");
+                return;
+            }
+            document.getElementById("mensagem").innerText = "Eai " + nome + ", que nome massa! Seja bem-vindo ao mundo da programacao!";
+            document.getElementById("parte-nome").style.display = "none";
+            document.getElementById("parte-idade").style.display = "block";
+        }
+
+        function verificarIdade() {
+            let idade = parseInt(document.getElementById("idade").value);
+            if (isNaN(idade)) {
+                alert("Digite sua idade!");
+                return;
+            }
+            if (idade < 18) {
+                document.getElementById("mensagem").innerText = "Menor de idade nao aceitamos, termos de uso desculpe!";
+                document.getElementById("parte-idade").style.display = "none";
+            } else {
+                document.getElementById("mensagem").innerText = "Ok, voce e maior de idade, pode continuar.";
+                document.getElementById("parte-idade").style.display = "none";
+                document.getElementById("area-login").style.display = "block";
+            }
+        }
+
+        function fazerLogin() {
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+            let resultado = document.getElementById("resultado");
+
+            if (email === "admin" && senha === "admin") {
+                resultado.innerText = "Acesso de administrador concedido.";
+                resultado.style.color = "#4CAF50";
+                document.getElementById("area-login").style.display = "none";
+                document.getElementById("calculadora").style.display = "block";
+            } else {
+                resultado.innerText = "Email ou senha incorretos, tente novamente.";
+                resultado.style.color = "red";
+            }
+        }
+
+        // Funções da calculadora
+        function adicionar(valor) {
+            document.getElementById("display").value += valor;
+        }
+
+        function limpar() {
+            document.getElementById("display").value = "";
+        }
+
+        function apagar() {
+            let display = document.getElementById("display").value;
+            document.getElementById("display").value = display.slice(0, -1);
+        }
+
+        function calcular() {
+            try {
+                let resultado = eval(document.getElementById("display").value);
+                document.getElementById("display").value = resultado;
+            } catch (erro) {
+                document.getElementById("display").value = "Erro";
+            }
+        }
+    </script>
+</body>
+</html>
